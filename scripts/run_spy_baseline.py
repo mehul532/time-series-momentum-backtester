@@ -12,18 +12,23 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-def _format_value(value: float) -> str:
-    if abs(value) < 10:
-        return f"{value:.2%}"
-    return f"{value:.2f}"
+RATIO_METRICS = frozenset({"sharpe_ratio", "calmar_ratio"})
+METRIC_LABELS = {"cagr": "CAGR"}
+
+
+def _format_value(metric: str, value: float) -> str:
+    if metric in RATIO_METRICS or abs(value) >= 10:
+        return f"{value:.2f}"
+    return f"{value:.2%}"
 
 
 def _summary_to_markdown(summary) -> str:
     rows = ["| Metric | Strategy | Buy-and-Hold |", "| --- | ---: | ---: |"]
     for metric in summary.index:
-        strategy = _format_value(float(summary.loc[metric, "strategy"]))
-        benchmark = _format_value(float(summary.loc[metric, "benchmark"]))
-        rows.append(f"| {metric.replace('_', ' ').title()} | {strategy} | {benchmark} |")
+        strategy = _format_value(metric, float(summary.loc[metric, "strategy"]))
+        benchmark = _format_value(metric, float(summary.loc[metric, "benchmark"]))
+        label = METRIC_LABELS.get(metric, metric.replace("_", " ").title())
+        rows.append(f"| {label} | {strategy} | {benchmark} |")
     return "\n".join(rows)
 
 
