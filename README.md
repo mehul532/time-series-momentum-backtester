@@ -1,10 +1,25 @@
 # Time-Series Momentum Backtester
 
+[![tests](https://github.com/mehul532/time-series-momentum-backtester/actions/workflows/tests.yml/badge.svg)](https://github.com/mehul532/time-series-momentum-backtester/actions/workflows/tests.yml)
+
 A research-inspired Python project for testing simple time-series momentum and trend-following rules on liquid ETF data.
 
 The project starts with a SPY 12-month momentum baseline, then expands into reusable backtesting utilities for parameter robustness, transaction costs, and multi-asset ETF trend following.
 
 This is not financial advice. It is a reproducible research and software engineering project.
+
+## Results
+
+SPY, January 2000 to September 2026, 252-day lookback, one-day signal lag, 5 bps per position change, zero return on cash ([`reports/spy_metrics.csv`](reports/spy_metrics.csv)):
+
+| Metric | 12-month momentum | Buy-and-hold SPY |
+| :--- | ---: | ---: |
+| CAGR | 7.4% | 8.3% |
+| Annualized volatility | 12.6% | 19.3% |
+| Sharpe ratio | 0.63 | 0.51 |
+| Max drawdown | -31.4% | -55.2% |
+
+The rule gives up about 0.9 points of annual return for roughly a third less volatility and a much shallower drawdown. At 5 bps, the Sharpe ratio ranges from 0.33 with a 21-day lookback to 0.70 with a 189-day lookback, so short lookbacks are fragile ([`reports/parameter_sweep.csv`](reports/parameter_sweep.csv)). The equal-weight ten-ETF version has a lower Sharpe ratio than its buy-and-hold basket (0.51 vs 0.69) but a smaller drawdown (-28.8% vs -39.2%) over the common ETF history ([`reports/multi_asset_metrics.csv`](reports/multi_asset_metrics.csv)).
 
 ## Motivation
 
