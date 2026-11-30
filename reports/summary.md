@@ -10,11 +10,11 @@
 
 | Metric | Strategy | Buy-and-Hold |
 | --- | ---: | ---: |
-| Cagr | 7.39% | 8.32% |
+| CAGR | 7.39% | 8.32% |
 | Annualized Volatility | 12.63% | 19.32% |
-| Sharpe Ratio | 62.84% | 51.03% |
+| Sharpe Ratio | 0.63 | 0.51 |
 | Max Drawdown | -31.38% | -55.19% |
-| Calmar Ratio | 23.57% | 15.07% |
+| Calmar Ratio | 0.24 | 0.15 |
 | Hit Rate | 41.40% | 54.50% |
 
 Figures are saved under `reports/figures/`.
