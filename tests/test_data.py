@@ -5,6 +5,7 @@ from datetime import date
 from types import SimpleNamespace
 
 import pandas as pd
+import pytest
 
 from tsmom import data
 
@@ -30,3 +31,13 @@ def test_open_ended_download_is_cached_for_one_day_only(monkeypatch, tmp_path):
         data.download_prices("SPY", start="2000-01-01")
 
     assert len(calls) == 2
+
+
+def test_download_stops_when_a_ticker_has_no_prices(monkeypatch, tmp_path):
+    dates = pd.date_range("2026-05-13", periods=2)
+    close = pd.DataFrame({"SPY": [100.0, 101.0], "DBC": [float("nan")] * 2}, index=dates)
+    _use_fake_yfinance(monkeypatch, tmp_path, close)
+
+    with pytest.raises(ValueError, match="DBC"):
+        data.download_prices(["SPY", "DBC"], start="2005-01-01")
+    assert not list(tmp_path.iterdir())

@@ -75,6 +75,9 @@ def download_prices(
     close = close.sort_index().dropna(how="all")
     close.index = pd.to_datetime(close.index)
     close.index.name = "date"
+    missing = [ticker for ticker in ticker_list if ticker not in close or close[ticker].isna().all()]
+    if missing:
+        raise ValueError(f"No price data returned for {missing}.")
     save_prices(close, cache_path)
     return close
 
