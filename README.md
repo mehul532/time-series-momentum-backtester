@@ -10,7 +10,7 @@ This is not financial advice. It is a reproducible research and software enginee
 
 ## Results
 
-SPY, January 2000 to September 2026, 252-day lookback, one-day signal lag, 5 bps per position change, zero return on cash ([`reports/spy_metrics.csv`](reports/spy_metrics.csv)):
+SPY, January 3, 2000 to May 14, 2026, 252-day lookback, one-day signal lag, 5 bps per position change, zero return on cash and zero risk-free rate ([`reports/spy_metrics.csv`](reports/spy_metrics.csv)):
 
 | Metric | 12-month momentum | Buy-and-hold SPY |
 | :--- | ---: | ---: |
@@ -19,7 +19,11 @@ SPY, January 2000 to September 2026, 252-day lookback, one-day signal lag, 5 bps
 | Sharpe ratio | 0.63 | 0.51 |
 | Max drawdown | -31.4% | -55.2% |
 
-The rule gives up about 0.9 points of annual return for roughly a third less volatility and a much shallower drawdown. At 5 bps, the Sharpe ratio ranges from 0.33 with a 21-day lookback to 0.70 with a 189-day lookback, so short lookbacks are fragile ([`reports/parameter_sweep.csv`](reports/parameter_sweep.csv)). The equal-weight ten-ETF version has a lower Sharpe ratio than its buy-and-hold basket (0.51 vs 0.69) but a smaller drawdown (-28.8% vs -39.2%) over the common ETF history ([`reports/multi_asset_metrics.csv`](reports/multi_asset_metrics.csv)).
+The rule gives up about 0.9 points of annual return for roughly a third less volatility and a much shallower drawdown. The Sharpe gap of 0.12 is smaller than its standard error of about 0.16 (Jobson-Korkie test with Memmel's correction), so this sample does not show that the rule has the better Sharpe ratio. The rule also has no signal for its first 253 days: it sits in cash through 2000, while buy-and-hold takes that year's loss.
+
+At 5 bps, the Sharpe ratio ranges from 0.33 with a 21-day lookback to 0.70 with a 189-day lookback, so short lookbacks are fragile ([`reports/parameter_sweep.csv`](reports/parameter_sweep.csv)).
+
+The ten-ETF run in [`reports/multi_asset_metrics.csv`](reports/multi_asset_metrics.csv) has a lower Sharpe ratio than its benchmark (0.51 vs 0.69) but a smaller drawdown (-28.8% vs -39.2%). That file was committed with an earlier version of the portfolio code, which started in January 2005, before DBC existed, and compared against an equal-weight basket rebalanced daily, not the buy-and-hold basket described below.
 
 ## Motivation
 
@@ -110,7 +114,7 @@ The scripts produce reproducible artifacts such as:
 - `reports/figures/parameter_sweep.png`
 - `reports/figures/multi_asset_exposures.png`
 
-The figures below use Yahoo Finance adjusted daily SPY closes from January 3, 2000 through September 30, 2026. The baseline uses a 252 trading-day lookback, a one-day signal lag, 5 bps per position change, and zero cash return. The sweep uses the same price history.
+The figures below use Yahoo Finance adjusted daily SPY closes from January 3, 2000 through September 30, 2026. The baseline uses a 252 trading-day lookback, a one-day signal lag, 5 bps per position change, and zero cash return. The sweep uses the same price history. The tables and CSV files above stop on May 14, 2026, so the heatmap differs from them slightly (21 days at 5 bps: 0.31 here, 0.33 there).
 
 SPY momentum strategy versus buy-and-hold, shown as growth of $1:
 
@@ -137,7 +141,7 @@ The multi-asset script uses:
 
 `SPY, QQQ, IWM, TLT, IEF, GLD, DBC, EFA, EEM, VNQ`
 
-Signals are generated independently for each ETF. Active ETFs receive equal weight after signals are shifted. If no ETF is active, the strategy holds cash. The benchmark is an equal-initial-weight buy-and-hold basket over the common ETF history.
+Signals are generated independently for each ETF. Active ETFs receive equal weight after signals are shifted. If no ETF is active, the strategy holds cash. Weights return to equal every day, and only changes in the set of active ETFs are charged, not that daily rebalancing. The benchmark is an equal-initial-weight buy-and-hold basket over the common ETF history.
 
 ## Limitations
 
