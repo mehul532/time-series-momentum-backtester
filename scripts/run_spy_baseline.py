@@ -78,7 +78,7 @@ def run(start: str, lookback: int, cost_bps: float):
     figures_dir.mkdir(parents=True, exist_ok=True)
 
     summary.to_csv(reports_dir / "spy_metrics.csv")
-    plot_equity_curves(results, figures_dir / "spy_equity_curve.png")
+    plot_equity_curves(results, figures_dir / "spy_cumulative.png")
     plot_drawdowns(results, figures_dir / "spy_drawdown.png")
     plot_signal_over_price(close, results["position"], figures_dir / "spy_signal.png")
     update_report_summary(summary, start=start, lookback=lookback, cost_bps=cost_bps)

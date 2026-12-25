@@ -106,8 +106,8 @@ The scripts produce reproducible artifacts such as:
 - `reports/spy_metrics.csv`
 - `reports/parameter_sweep.csv`
 - `reports/multi_asset_metrics.csv`
-- `reports/figures/spy_equity_curve.png`
-- `reports/figures/parameter_heatmap.png`
+- `reports/figures/spy_cumulative.png`
+- `reports/figures/parameter_sweep.png`
 - `reports/figures/multi_asset_exposures.png`
 
 The figures below use Yahoo Finance adjusted daily SPY closes from January 3, 2000 through September 30, 2026. The baseline uses a 252 trading-day lookback, a one-day signal lag, 5 bps per position change, and zero cash return. The sweep uses the same price history.

@@ -29,7 +29,7 @@ def run(start: str, ticker: str, lookbacks: list[int], cost_bps_values: list[flo
     figures_dir = reports_dir / "figures"
     figures_dir.mkdir(parents=True, exist_ok=True)
     results.to_csv(reports_dir / "parameter_sweep.csv", index=False)
-    plot_parameter_heatmap(results, figures_dir / "parameter_heatmap.png")
+    plot_parameter_heatmap(results, figures_dir / "parameter_sweep.png")
     return results
 
 
