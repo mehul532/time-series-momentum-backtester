@@ -10,6 +10,13 @@ def _clean_returns(returns: pd.Series) -> pd.Series:
     return pd.Series(returns).dropna().astype(float)
 
 
+def _growth_of_one(clean: pd.Series) -> pd.Series:
+    """Equity curve including the starting dollar, so a first-day loss is a drawdown."""
+
+    start = [1.0] if len(clean) else []
+    return pd.Series([*start, *(1.0 + clean).cumprod()], dtype=float)
+
+
 def cagr(returns: pd.Series, periods_per_year: int = 252) -> float:
     """Compound annual growth rate from periodic returns."""
 
@@ -66,8 +73,7 @@ def calmar_ratio(returns: pd.Series) -> float:
     clean = _clean_returns(returns)
     if clean.empty:
         return float("nan")
-    equity = (1.0 + clean).cumprod()
-    drawdown = abs(max_drawdown(equity))
+    drawdown = abs(max_drawdown(_growth_of_one(clean)))
     if np.isclose(drawdown, 0.0):
         return float("nan")
     return float(cagr(clean) / drawdown)
@@ -89,7 +95,7 @@ def summarize_performance(
     """Summarize strategy and optional benchmark performance."""
 
     def stats(series: pd.Series) -> dict[str, float]:
-        equity = (1.0 + _clean_returns(series)).cumprod()
+        equity = _growth_of_one(_clean_returns(series))
         return {
             "cagr": cagr(series),
             "annualized_volatility": annualized_volatility(series),
