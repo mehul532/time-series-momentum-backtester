@@ -22,7 +22,7 @@ def run_spy(args: argparse.Namespace) -> None:
 
     Path("reports/figures").mkdir(parents=True, exist_ok=True)
     summarize_performance(results["strategy_return"], results["benchmark_return"]).to_csv("reports/spy_metrics.csv")
-    plot_equity_curves(results, "reports/figures/spy_equity_curve.png")
+    plot_equity_curves(results, "reports/figures/spy_cumulative.png")
     plot_drawdowns(results, "reports/figures/spy_drawdown.png")
     plot_signal_over_price(close, results["position"], "reports/figures/spy_signal.png")
     print("Saved SPY baseline outputs under reports/.")
@@ -41,7 +41,7 @@ def sweep(args: argparse.Namespace) -> None:
     results = parameter_sweep(close, lookbacks=[21, 63, 126, 189, 252], cost_bps_values=[0, 5, 10, 25])
     Path("reports/figures").mkdir(parents=True, exist_ok=True)
     results.to_csv("reports/parameter_sweep.csv", index=False)
-    plot_parameter_heatmap(results, "reports/figures/parameter_heatmap.png")
+    plot_parameter_heatmap(results, "reports/figures/parameter_sweep.png")
     print("Saved parameter sweep outputs under reports/.")
 
 

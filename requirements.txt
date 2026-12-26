@@ -1,7 +1,2 @@
-numpy
-pandas
-matplotlib
-yfinance
-pytest
-jupyter
-ipykernel
+# The dependencies are listed in pyproject.toml.
+-e .[dev]

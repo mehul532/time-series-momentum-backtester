@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from pathlib import Path
 from typing import Iterable
 
@@ -19,7 +20,7 @@ def _normalize_tickers(tickers: str | Iterable[str]) -> list[str]:
 
 def _cache_path(tickers: list[str], start: str, end: str | None, auto_adjust: bool) -> Path:
     ticker_key = "-".join(tickers)
-    end_key = end or "latest"
+    end_key = end or f"latest-{date.today()}"
     adjust_key = "autoadj" if auto_adjust else "raw"
     filename = f"{ticker_key}_{start}_{end_key}_{adjust_key}.csv".replace("/", "-")
     return CACHE_DIR / filename
@@ -74,6 +75,9 @@ def download_prices(
     close = close.sort_index().dropna(how="all")
     close.index = pd.to_datetime(close.index)
     close.index.name = "date"
+    missing = [ticker for ticker in ticker_list if ticker not in close or close[ticker].isna().all()]
+    if missing:
+        raise ValueError(f"No price data returned for {missing}.")
     save_prices(close, cache_path)
     return close
 
